@@ -1,10 +1,6 @@
 name: Makefile CI
 
-on:
-  push:
-    branches: [ "master", "action-1" ]
-  pull_request:
-    branches: [ "master", "action-1" ]
+on: push
 
 permissions:
   contents: read
@@ -12,25 +8,25 @@ permissions:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
-    
-    - name: configure
-      run: ./autogen.sh && ./configure
-      
-    - name: Install dependencies
-      run: make 
-      
-    - name: Werror run
-      run: make clean ; CFLAGS="-O2 -Wall -Werror" make
-      
-    - name: clang run
-      run: make clean ; CFLAGS="-O2 -Wall -Werror" CC=clang make 
-      
-    - name: Run check
-      run: make check
-      
-    - name: Run distcheck
-      run: make distcheck
+      - uses: actions/checkout@v3
+
+      - name: configure
+        run: ./autogen.sh && ./configure
+
+      - name: Install dependencies
+        run: make
+
+      - name: Werror run
+        run: make clean ; CFLAGS="-O2 -Wall -Werror" make
+
+      - name: clang run
+        run: make clean ; CFLAGS="-O2 -Wall -Werror" CC=clang make
+
+      - name: Run check
+        run: make check
+
+      - name: Run distcheck
+        run: make distcheck
